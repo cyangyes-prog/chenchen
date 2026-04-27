@@ -1,0 +1,234 @@
+d<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>AI Personality Test</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: linear-gradient(to right, #a1c4fd, #c2e9fb);
+}
+
+.container {
+    background: white;
+    padding: 20px;
+    margin: 50px auto;
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 10px;
+    margin: 5px;
+    border-radius: 10px;
+    border: none;
+    background: #87cefa;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00bfff;
+    color: white;
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1 id="title">Personality Test 🎉</h1>
+
+<button onclick="setLang('en')">English</button>
+<button onclick="setLang('jp')">日本語</button>
+<button onclick="setLang('zh')">繁體中文</button>
+<button onclick="setLang('cn')">简体中文</button>
+
+<p id="q1">Enter your birth year:</p>
+<input id="year" type="number">
+
+<p id="q2">Enter your birthday:</p>
+<input id="birthday" type="date">
+
+<br><br>
+<button onclick="showResult()" id="btn">Show Result</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+let lang = "en";
+
+function setLang(l) {
+    lang = l;
+
+    if (lang == "en") {
+        title.innerText = "Personality Test 🎉";
+        q1.innerText = "Enter your birth year:";
+        q2.innerText = "Enter your birthday:";
+        btn.innerText = "Show Result";
+    }
+    else if (lang == "jp") {
+        title.innerText = "性格テスト 🎉";
+        q1.innerText = "生まれた年を入力:";
+        q2.innerText = "誕生日を入力:";
+        btn.innerText = "結果を見る";
+    }
+    else if (lang == "zh") {
+        title.innerText = "性格測驗 🎉";
+        q1.innerText = "輸入你的出生年份：";
+        q2.innerText = "輸入你的生日：";
+        btn.innerText = "查看結果";
+    }
+    else if (lang == "cn") {
+        title.innerText = "性格测试 🎉";
+        q1.innerText = "输入你的出生年份：";
+        q2.innerText = "输入你的生日：";
+        btn.innerText = "查看结果";
+    }
+}
+
+function getZodiac(year) {
+    const animals = ["Monkey","Rooster","Dog","Pig","Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat"];
+    return animals[year % 12];
+}
+
+function getPersonality(animal) {
+    const data = {
+        Monkey: {
+            en:"Smart and playful 🧠",
+            jp:"頭が良くて活発 🧠",
+            zh:"聰明又活潑 🧠",
+            cn:"聪明又活泼 🧠"
+        },
+        Dog: {
+            en:"Loyal and friendly 🐶",
+            jp:"忠実でフレンドリー 🐶",
+            zh:"忠誠又友善 🐶",
+            cn:"忠诚又友善 🐶"
+        },
+        Pig: {
+            en:"Kind and generous 🐷",
+            jp:"優しくて寛大 🐷",
+            zh:"善良又大方 🐷",
+            cn:"善良又大方 🐷"
+        },
+        Rat: {
+            en:"Quick and clever 🐭",
+            jp:"素早くて賢い 🐭",
+            zh:"機靈又聰明 🐭",
+            cn:"机灵又聪明 🐭"
+        },
+        Ox: {
+            en:"Hardworking and calm 🐂",
+            jp:"努力家で落ち着いている 🐂",
+            zh:"努力又沉穩 🐂",
+            cn:"努力又沉稳 🐂"
+        },
+        Tiger: {
+            en:"Brave and confident 🐯",
+            jp:"勇敢で自信がある 🐯",
+            zh:"勇敢又自信 🐯",
+            cn:"勇敢又自信 🐯"
+        },
+        Rabbit: {
+            en:"Gentle and quiet 🐰",
+            jp:"優しくて静か 🐰",
+            zh:"溫柔又安靜 🐰",
+            cn:"温柔又安静 🐰"
+        },
+        Dragon: {
+            en:"Powerful and energetic 🐉",
+            jp:"力強くてエネルギッシュ 🐉",
+            zh:"強大又有活力 🐉",
+            cn:"强大又有活力 🐉"
+        },
+        Snake: {
+            en:"Wise and mysterious 🐍",
+            jp:"賢くてミステリアス 🐍",
+            zh:"聰明又神秘 🐍",
+            cn:"聪明又神秘 🐍"
+        },
+        Horse: {
+            en:"Active and free 🐎",
+            jp:"活発で自由 🐎",
+            zh:"活潑又自由 🐎",
+            cn:"活泼又自由 🐎"
+        },
+        Goat: {
+            en:"Creative and kind 🐐",
+            jp:"創造的で優しい 🐐",
+            zh:"有創意又善良 🐐",
+            cn:"有创意又善良 🐐"
+        },
+        Rooster: {
+            en:"Confident and honest 🐔",
+            jp:"自信があり正直 🐔",
+            zh:"自信又誠實 🐔",
+            cn:"自信又诚实 🐔"
+        }
+    };
+    return data[animal];
+}
+
+function getBirthdayHint(day) {
+    if (day <= 10) return "early";
+    if (day <= 20) return "middle";
+    return "late";
+}
+
+function showResult() {
+    let year = document.getElementById("year").value;
+    let birthday = document.getElementById("birthday").value;
+
+    if (!year || !birthday) {
+        result.innerText = "Please fill everything!";
+        return;
+    }
+
+    let animal = getZodiac(year);
+    let personality = getPersonality(animal);
+    let day = new Date(birthday).getDate();
+    let hint = getBirthdayHint(day);
+
+    let extra = "";
+
+    if (lang == "en") {
+        if (hint=="early") extra="You start things quickly!";
+        if (hint=="middle") extra="You are balanced!";
+        if (hint=="late") extra="You are creative!";
+        result.innerHTML = "🐾 Zodiac: "+animal+"<br>✨ "+personality.en+"<br>🎂 "+extra;
+    }
+    else if (lang == "jp") {
+        if (hint=="early") extra="行動が早いタイプ！";
+        if (hint=="middle") extra="バランスが良い！";
+        if (hint=="late") extra="創造的！";
+        result.innerHTML = "🐾 干支: "+animal+"<br>✨ "+personality.jp+"<br>🎂 "+extra;
+    }
+    else if (lang == "zh") {
+        if (hint=="early") extra="行動很快！";
+        if (hint=="middle") extra="很有平衡感！";
+        if (hint=="late") extra="很有創意！";
+        result.innerHTML = "🐾 生肖: "+animal+"<br>✨ "+personality.zh+"<br>🎂 "+extra;
+    }
+    else if (lang == "cn") {
+        if (hint=="early") extra="行动很快！";
+        if (hint=="middle") extra="很有平衡感！";
+        if (hint=="late") extra="很有创意！";
+        result.innerHTML = "🐾 生肖: "+animal+"<br>✨ "+personality.cn+"<br>🎂 "+extra;
+    }
+}
+</script>
+
+</body>
+</html>
+
